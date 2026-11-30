@@ -58,6 +58,7 @@ const OperationNode = React.forwardRef<HTMLDivElement, OperationNodeProps>((prop
   const [selectedKey, setSelectedKey] = useState<string>(null);
 
   const { icon: moreIcon = 'More', popupRender } = moreProps;
+  const dropdownOpen = moreProps.open ?? (tabs.length > 0 && open);
 
   const popupId = `${id}-more-popup`;
   const dropdownPrefix = `${prefixCls}-dropdown`;
@@ -208,7 +209,6 @@ const OperationNode = React.forwardRef<HTMLDivElement, OperationNodeProps>((prop
     <Dropdown
       prefixCls={dropdownPrefix}
       overlay={overlay}
-      open={tabs.length ? open : false}
       onOpenChange={setOpen}
       overlayClassName={overlayClassName}
       overlayStyle={popupStyle}
@@ -216,6 +216,7 @@ const OperationNode = React.forwardRef<HTMLDivElement, OperationNodeProps>((prop
       mouseLeaveDelay={0.1}
       getPopupContainer={getPopupContainer}
       {...moreProps}
+      open={dropdownOpen}
     >
       <button
         type="button"
@@ -224,7 +225,7 @@ const OperationNode = React.forwardRef<HTMLDivElement, OperationNodeProps>((prop
         aria-haspopup="listbox"
         aria-controls={popupId}
         id={`${id}-more`}
-        aria-expanded={open}
+        aria-expanded={dropdownOpen}
         onKeyDown={onKeyDown}
       >
         {moreIcon}

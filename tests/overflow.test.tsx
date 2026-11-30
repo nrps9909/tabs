@@ -121,18 +121,23 @@ describe('Tabs.Overflow', () => {
       jest.runAllTimers();
     });
     const button = container.querySelector('.rc-tabs-nav-more');
+    expect(button).toHaveAttribute('aria-expanded', 'false');
     fireEvent.click(button);
     expect(onOpenChange).toHaveBeenLastCalledWith(true);
     expect(button).not.toHaveClass('rc-tabs-dropdown-open');
+    expect(button).toHaveAttribute('aria-expanded', 'false');
 
     rerender(dropdown(true));
     expect(button).toHaveClass('rc-tabs-dropdown-open');
+    expect(button).toHaveAttribute('aria-expanded', 'true');
     fireEvent.click(button);
     expect(onOpenChange).toHaveBeenLastCalledWith(false);
     expect(button).toHaveClass('rc-tabs-dropdown-open');
+    expect(button).toHaveAttribute('aria-expanded', 'true');
 
     rerender(dropdown(false));
     expect(button).not.toHaveClass('rc-tabs-dropdown-open');
+    expect(button).toHaveAttribute('aria-expanded', 'false');
     unmount();
     jest.useRealTimers();
   });
